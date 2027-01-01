@@ -1,0 +1,4 @@
+numpy>=2
+numba
+scipy
+opencv-python-headless

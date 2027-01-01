@@ -1,0 +1,6 @@
+__pycache__/
+.ipynb_checkpoints/
+robotics_results.npz
+inverted_pendulum_tensorboard/
+pendulum_erudite.zip
+iron_policy.zip

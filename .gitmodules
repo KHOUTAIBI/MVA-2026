@@ -6,7 +6,7 @@
 	url = git@github.com:KHOUTAIBI/GenerativeImageModeling.git
 [submodule "HyperspectralImagingUnmixing"]
 	path = HyperspectralImagingUnmixing
-	url = git@github.com:KHOUTAIBI/HyperspectralImagingUnmixing.git
+	url = git@github.com:KHOUTAIBI/Hyperspectral-Unmixing-PnP.git
 [submodule "gpu_llm_flash-attention"]
 	path = gpu_llm_flash-attention
 	url = git@github.com:KHOUTAIBI/gpu_llm_flash-attention.git

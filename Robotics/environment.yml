@@ -1,0 +1,24 @@
+name: mva-robotics
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pinocchio=3.1.0
+  - hpp-fcl=2.4.4
+  - casadi=3.6.7
+  - example-robot-data=4.3.0
+  - meshcat-python=0.3.2
+  - numpy=1.26.4
+  - scipy=1.15.2
+  - matplotlib=3.10.7
+  - ipykernel
+  - ipywidgets
+  - jupyterlab
+  - pip
+  - pip:
+      - gymnasium==1.2.2
+      - mujoco==2.3.7
+      - stable-baselines3==2.7.0
+      - torch==2.9.1
+      - tensorboard==2.19.0

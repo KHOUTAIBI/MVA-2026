@@ -1,6 +1,6 @@
 # MVA 2026 — Research Projects & Practical Work
 
-> This repository is a **monorepo of submodules** gathering all projects, practical work, and research-oriented implementations developed during the [MVA (Mathématiques, Vision, Apprentissage)](https://www.master-mva.com/) 2026 program at ENS Paris-Saclay.
+> This repository brings together **projects and practical work** developed during the [MVA (Mathématiques, Vision, Apprentissage)](https://www.master-mva.com/) 2026 program at ENS Paris-Saclay.
 >
 > It spans a broad range of topics across modern machine learning and deep learning, from generative models and inverse problems to LLM efficiency and GPU kernel engineering.
 
@@ -9,11 +9,16 @@
 ## Table of Contents
 
 1. [Repository Structure](#1-repository-structure)
-2. [Submodules Overview](#2-submodules-overview)
+2. [Projects and Practicals](#2-projects-and-practicals)
    - [Generative Image Modeling](#-generativeimagingmodeling)
    - [Hyperspectral Imaging Unmixing](#-hyperspectral-imaging-unmixing)
    - [Medical Image Analysis](#-medicalimageanalysis)
    - [Representation Learning & Computer Vision](#-representation-learning--computer-vision)
+   - [Interpretability](#interpretability)
+   - [Geometry and shape](#geometry-and-shape)
+   - [Satellite imaging](#satellite-imaging)
+   - [Text adventure agent](#text-adventure-agent)
+   - [Robotics with Pinocchio and MuJoCo](#robotics-with-pinocchio-and-mujoco)
    - [Diffusion Policy](#-diffusionpolicy)
    - [AI Games](#-ai-games)
    - [LLM KV-Cache & LoRA Efficiency](#-llm-kv-cache--lora-efficiency)
@@ -34,6 +39,11 @@ MVA-2026/
 ├── HyperspectralImagingUnmixing/         # Hyperspectral unmixing with PnP priors
 ├── MedicalImageAnalysis/                 # Medical imaging coursework and practicals
 ├── Representation-Learning-Computer-Vision/  # SSL, DINO, contrastive learning
+├── Interpretability/                     # CLIP, digit prototypes and audio attribution
+├── Geometry/                             # RNA segmentation and landmark matching
+├── SatelliteImaging/                     # Interferometry and stereo reconstruction
+├── TextAdventureAgent/                   # Language model agent with Jericho and MCP
+├── Robotics/                             # Pinocchio, MuJoCo, optimal control and RL
 ├── DiffusionPolicy/                      # Diffusion-based robot policy learning
 ├── AI-games/                             # AI for Games: MCTS, RL agents
 ├── LLM-kv-cache-LoRA-efficiency/         # KV-cache compression and LoRA fine-tuning
@@ -45,11 +55,11 @@ MVA-2026/
 └── README.md
 ```
 
-Each folder is an independent git submodule with its own history, dependencies, and documentation.
+A regular clone includes the five practical folders from Interpretability through Robotics. The remaining projects are Git submodules. See [Getting Started](#3-getting-started) to fetch them.
 
 ---
 
-## 2. Submodules Overview
+## 2. Projects and Practicals
 
 ---
 
@@ -105,7 +115,7 @@ making the overall objective $F(Z) = f(Z) + \lambda g_\sigma(Z)$ fully different
 
 **Stack:** Python, NumPy, PyTorch (denoiser), Jupyter notebook, synthetic data generation (Dirichlet abundances, dead-leaves spatial structure).
 
-🔗 [HyperspectralImagingUnmixing](https://github.com/KHOUTAIBI/HyperspectralImagingUnmixing)
+🔗 [HyperspectralImagingUnmixing](https://github.com/KHOUTAIBI/Hyperspectral-Unmixing-PnP)
 
 ---
 
@@ -138,6 +148,30 @@ Explores modern representation learning approaches that do not require full supe
 - Patch-based representations and attention maps
 
 🔗 [Representation-Learning-Computer-Vision](https://github.com/KHOUTAIBI/Representation-Learning-Computer-Vision)
+
+---
+
+### Interpretability
+
+[Inspect patch features across CLIP layers](Interpretability/CLIP/), [classify digits by their nearest prototype](Interpretability/Prototypes/) and [measure the influence of frequency bands on a CNN](Interpretability/Audio/).
+
+### Geometry and shape
+
+[PointNet segmentation](Geometry/RNA/) assigns nucleotide labels to RNA surfaces. [Geodesic shooting](Geometry/ShapeMatching/) estimates the initial momentum that brings two sets of fish landmarks into correspondence.
+
+### Satellite imaging
+
+[TerraSAR-X interferometry](SatelliteImaging/Interferometry/) estimates relative terrain height over the Grand Canyon. [Stereo matching](SatelliteImaging/Stereo/) reconstructs a district of Buenos Aires from a rectified WorldView-3 pair.
+
+### Text adventure agent
+
+[The Zork I agent](TextAdventureAgent/) tracks commands by location, ranks valid actions and saves progress through a Jericho MCP server. The game file is supplied separately.
+
+---
+
+### Robotics with Pinocchio and MuJoCo
+
+[Seven notebooks and a replay script](Robotics/) cover kinematics, contact dynamics, optimal control and reinforcement learning. The animation shows how a change of reference frame affects TIAGo’s velocity coordinates and how filtering affects a PPO controller balancing an inverted pendulum.
 
 ---
 
@@ -294,12 +328,17 @@ Each submodule is self-contained. Refer to the individual `README.md` inside eac
 
 ## 4. Topics at a Glance
 
-| Submodule | Domain | Key techniques |
+| Project | Domain | Key techniques |
 |---|---|---|
 | `GenerativeImageModeling` | Generative models / Inverse problems | DDPM, DDIM, DPS, PiGDM |
 | `HyperspectralImagingUnmixing` | Signal processing / Optimization | NMF, PnP, GS-PnP, simplex constraints |
 | `MedicalImageAnalysis` | Medical imaging | Segmentation, classification, UNet |
 | `Representation-Learning-Computer-Vision` | Self-supervised learning | SSL, DINO, contrastive learning, ViT |
+| [Interpretability](Interpretability/) | Explainable AI | Patch PCA, nearest prototypes, Sobol indices |
+| [Geometry](Geometry/) | Shape analysis | PointNet, Hamiltonian dynamics, L-BFGS |
+| [Satellite imaging](SatelliteImaging/) | Remote sensing | Phase unwrapping, semi-global matching |
+| [Text adventure agent](TextAdventureAgent/) | Language models | MCP, action selection, location memory |
+| [Robotics](Robotics/) | Robotics / Control | Frame Jacobians, inverse kinematics, frictional contact, LQR, minimum-time control, PPO |
 | `DiffusionPolicy` | Robot learning / Control | Conditional diffusion, imitation learning |
 | `AI-games` | Planning / RL | MCTS, UCB, AlphaZero, minimax |
 | `LLM-kv-cache-LoRA-efficiency` | LLM efficiency | KV-cache, LoRA, PEFT |
